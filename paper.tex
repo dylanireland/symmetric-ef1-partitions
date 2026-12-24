@@ -1,0 +1,534 @@
+% Symmetric EF1 partitions: uniqueness and random instances. Dylan Ireland, December 2026.
+% One file, the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Symmetric EF1 partitions: uniqueness and random instances}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{0.15in}
+\setlength{\evensidemargin}{0.15in}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem*{conjA}{Conjecture A}
+\newtheorem*{conjB}{Conjecture B}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title[Symmetric EF1 partitions]{Symmetric EF1 partitions: uniqueness and random instances}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{91B32, 05C15, 60C05}
+\keywords{fair division, indivisible goods, envy-freeness up to one good, consensus division, random instances}
+
+\begin{document}
+
+\begin{abstract}
+A partition of indivisible goods into $n$ bundles is symEF1 for $n$ agents with additive valuations if no agent, holding
+any of the bundles, envies another bundle after its best good is taken out. Johnston and Kazachkov introduced this notion
+in 2024. They conjectured that an instance with $m>n$ distinct goods that has a symEF1 partition has at least two of them,
+and that for fixed $n$ a random instance has one with probability tending to $1$ as $m$ grows. We show that the first
+conjecture is true for two agents and $m\ge4$ and false in all other cases: for all $n\ge3$ and $m>n$ there is an instance
+with exactly one symEF1 partition. One example has three agents and six goods, and every agent wants three of them. The
+proof for two agents works with the graph that Johnston and Kazachkov used to show that a symEF1 partition exists in this
+case. We prove the second conjecture. If all values are independent and uniform on $\{0,1,\dots,M\}$ or on $[0,1]$, then
+the probability that there is no symEF1 partition is at most $Ce^{-cm}$, where $C,c>0$ depend only on $n$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Symmetric EF1 partitions}
+
+There are $n\ge2$ agents and $m$ goods. For agent $i$ the good $g$ has the value $v_i(g)\ge0$, and a set $A$ of goods has
+the value $v_i(A)=\sum_{g\in A}v_i(g)$. We write
+\[
+  v_i^-(A)=v_i(A)-\max_{g\in A}v_i(g),\qquad v_i^-(\emptyset)=0,
+\]
+for the value that is left when the best good is taken out. A \emph{partition} divides the goods into $n$ bundles
+$A_1,\dots,A_n$. Bundles may be empty, and their order does not matter. The partition is \emph{symEF1} (symmetrically
+envy-free up to one good) if
+\begin{equation}\label{eq:def}
+  v_i(A_k)\ge v_i^-(A_l)\qquad\text{for all agents $i$ and all $k,l\in\{1,\dots,n\}$.}
+\end{equation}
+So whoever gets whichever bundle, the allocation is envy-free up to one good (EF1) in the usual sense \cite{LMMS,Budish}. The
+notion was introduced by Johnston and Kazachkov \cite{JK}. It is the case of $n$ bundles and $c=1$ of the consensus division
+up to $c$ goods that Manurangsi and Suksompong \cite{MS} defined for any number of bundles.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & $a$ & $b$ & $c$ & $d$ & $e$ & $f$\\
+\midrule
+agent 1 & 1 & 0 & 0 & 0 & 1 & 1\\
+agent 2 & 0 & 1 & 0 & 1 & 0 & 1\\
+agent 3 & 0 & 0 & 1 & 1 & 1 & 0\\
+\bottomrule
+\end{tabular}
+\qquad\qquad
+\begin{tikzpicture}[baseline=(current bounding box.center),scale=0.75]
+  \coordinate (a) at (0,0);
+  \coordinate (b) at (4,0);
+  \coordinate (c) at (2,3.2);
+  \coordinate (d) at (3,1.6);
+  \coordinate (e) at (1,1.6);
+  \coordinate (f) at (2,0);
+  \fill[black!15] (a)--(f)--(e)--cycle;
+  \fill[black!15] (b)--(d)--(f)--cycle;
+  \fill[black!15] (c)--(e)--(d)--cycle;
+  \draw (a)--(b)--(c)--cycle;
+  \draw (d)--(e)--(f)--cycle;
+  \node[circle,draw,fill=black,text=white,inner sep=0pt,minimum size=15pt] at (a) {$a$};
+  \node[circle,draw,fill=black,text=white,inner sep=0pt,minimum size=15pt] at (d) {$d$};
+  \node[circle,draw,fill=white,inner sep=0pt,minimum size=15pt] at (b) {$b$};
+  \node[circle,draw,fill=white,inner sep=0pt,minimum size=15pt] at (e) {$e$};
+  \node[rectangle,draw,fill=white,inner sep=0pt,minimum size=14pt] at (c) {$c$};
+  \node[rectangle,draw,fill=white,inner sep=0pt,minimum size=14pt] at (f) {$f$};
+\end{tikzpicture}
+\medskip
+\caption{Three agents and six goods with exactly one symEF1 partition. The corners of a shaded triangle are the three
+goods that one of the agents wants.}
+\label{tab:six}
+\end{table}
+
+Table~\ref{tab:six} shows an example with values $0$ and $1$. We say that an agent \emph{wants} the goods of value $1$. The
+partition $\{a,d\}$, $\{b,e\}$, $\{c,f\}$ is symEF1, because every bundle has the value $1$ for every agent. There is no other
+one. If a bundle contained two of the three goods that an agent wants, then some other bundle would contain none of them, and
+this violates~\eqref{eq:def}, since $0<1$. So the three goods that an agent wants are in three different bundles. Hence $d$, $e$
+and $f$ are in different bundles: agent 3 separates $d$ from $e$, agent 2 separates $d$ from $f$, and agent 1 separates $e$ from
+$f$. Agent 1 also separates $a$ from $e$ and $f$, so $a$ is in the bundle of $d$. In the same way $b$ is in the bundle of $e$,
+and $c$ is in the bundle of $f$.
+
+\subsection{Two conjectures}
+
+Following \cite{JK} we call the goods of an instance \emph{distinct} if every good has a positive value for at least one agent
+and no two goods have the same values for all agents. Johnston and Kazachkov, who say item for good, stated the following
+conjectures.
+
+\begin{conjA}[{\cite[Conjecture 22]{JK}}]
+If there exists a symEF1 allocation for $n$ agents and $m>n$ distinct items, then there are at least two distinct symEF1
+allocations.
+\end{conjA}
+
+\begin{conjB}[{\cite[Conjecture 23]{JK}}]
+For any fixed number of agents $n$, as the number of items $m$ grows to infinity, the probability that an instance has a
+symEF1 allocation goes to $1$.
+\end{conjB}
+
+Allocations are distinct if the partitions are different. Conjecture~B is based on simulations with three to five agents and up
+to fifteen goods, in which all values are independent and uniform on $\{0,1,\dots,M\}$ \cite[Section 6]{JK}.
+
+The following was known. For two agents there is always a symEF1 partition \cite[Corollary 13]{JK}, but for $n\ge3$ agents and
+$n+1$ goods there need not be one \cite[Example 6]{JK}. For two agents and four distinct goods there are at least two
+\cite[Proposition 17]{JK}, and for two agents and three goods there can be exactly one \cite[Example 16]{JK}. So the condition
+$m>n$ in Conjecture~A cannot be meant literally for $n=2$. Table~\ref{tab:six} shows that this is not the only exception.
+
+\subsection{Results}
+
+\begin{theorem}\label{thm:one}
+Let $m>n\ge2$.
+\begin{enumerate}
+\item[(a)] If $n=2$ and $m\ge4$, then every instance with $n$ agents and $m$ goods has at least two symEF1 partitions.
+\item[(b)] In all other cases, that is, for $n=2$, $m=3$ and for $n\ge3$, there is an instance with $n$ agents and $m$ distinct
+goods that has exactly one symEF1 partition.
+\end{enumerate}
+\end{theorem}
+
+So Conjecture~A is true for two agents and at least four goods, and false in all other cases.
+
+\begin{theorem}\label{thm:random}
+For every $n\ge2$ there are constants $C,c>0$ with the following property. Let $m\ge1$, and let the $nm$ values $v_i(g)$ be
+independent and all of them uniform on $\{0,1,\dots,M\}$ for some $M\ge1$, or all of them uniform on $[0,1]$. Then the
+probability that there is no symEF1 partition is at most $Ce^{-cm}$.
+\end{theorem}
+
+So Conjecture~B is true. This is not surprising: for two bundles and random vectors with a continuous distribution in a fixed
+dimension much more is known about the best possible balance, see \cite{Costello,TMR}.
+
+We often use that $v_i^-(A)\le v_i(A)-v_i(g)$ for every $g\in A$, and that $v_i^-(A)\le v_i^-(B)$ if $A\subseteq B$.
+
+\section{Instances with exactly one symEF1 partition}\label{sec:unique}
+
+\subsection{Values zero and one}
+
+If all values are $0$ or $1$, we describe a good by the set of the agents who want it. In Table~\ref{tab:six} these sets are
+$\{1\}$, $\{2\}$, $\{3\}$, $\{2,3\}$, $\{1,3\}$ and $\{1,2\}$.
+
+\begin{lemma}\label{lem:want}
+Let all values be $0$ or $1$, and let agent $i$ want at least $n$ goods. Then every bundle of a symEF1 partition contains a good
+that agent $i$ wants. If agent $i$ wants exactly $n$ goods, then every bundle contains exactly one of them.
+\end{lemma}
+
+\begin{proof}
+If a bundle $A$ contained no such good, then one of the other $n-1$ bundles, $B$, would contain two of them, and
+$v_i(A)=0<1\le v_i^-(B)$. The second statement follows from the first.
+\end{proof}
+
+\begin{proposition}\label{prop:zeroone}
+Let $n\ge3$ and $1\le r\le n$, or let $n=2$ and $r=1$. Put $k=\min(r+1,n)$, and choose $r$ pairs of complementary nonempty subsets
+of $\{1,\dots,k\}$. The instance with $n$ agents and the $n+r$ goods
+\begin{enumerate}
+\item[(i)] the $2r$ sets in the chosen pairs,
+\item[(ii)] if $r<n$, the $n-r$ sets $\{1,\dots,l\}$ with $k\le l\le n$
+\end{enumerate}
+has exactly one symEF1 partition. Its bundles are the $r$ pairs and the single goods in \textup{(ii)}.
+\end{proposition}
+
+\begin{proof}
+There are $2^{k-1}-1$ pairs of complementary nonempty subsets of $\{1,\dots,k\}$, and this number is at least $r$ in all cases.
+Each agent $i\le k$ wants one good of each pair and all goods in (ii), exactly $n$ goods. By Lemma~\ref{lem:want} every bundle of a
+symEF1 partition contains exactly one good that agent $i$ wants, for every $i\le k$. All these agents want the goods in (ii), and
+every good is wanted by at least one of them. So each good in (ii) is alone in its bundle. The other $r$ bundles contain the $2r$
+goods in (i). None of these goods is wanted by all agents $i\le k$, so each of the $r$ bundles contains at least two of them. Hence it
+contains exactly two, and these are complementary.
+
+Conversely, in this partition no agent wants two goods of the same bundle. So $v_i^-(A)=0$ for all bundles $A$, and
+\eqref{eq:def} holds.
+\end{proof}
+
+For $n=r=3$ this is Table~\ref{tab:six}. For $r=1$ the goods are $\{1\}$, $\{2\}$ and all $\{1,\dots,l\}$ with $2\le l\le n$.
+
+\subsection{Small goods}
+
+For more than $2n$ goods we add goods of very small value. To \emph{add $t$ small goods} to an instance with integer values means to
+add goods $s_1,\dots,s_t$ with $v_i(s_j)=2^{-j}$ for all agents $i$. Let $w(X)$ be the value of a set $X$ of small goods. Then
+$w(X)<1$, and $s_j$ is worth more than all small goods with larger index together.
+
+\begin{lemma}\label{lem:small}
+Let an instance have integer values, and add small goods. If $A_1\cup X_1,\dots,A_n\cup X_n$ is a symEF1 partition of the new
+instance, where the sets $X_k$ contain the small goods, then $A_1,\dots,A_n$ is a symEF1 partition of the old instance.
+\end{lemma}
+
+\begin{proof}
+We have $v_i(A_k)+1>v_i(A_k\cup X_k)\ge v_i^-(A_l\cup X_l)\ge v_i^-(A_l)$, and $v_i(A_k)$ and $v_i^-(A_l)$ are integers.
+\end{proof}
+
+\begin{lemma}\label{lem:place}
+Let an instance with integer values have exactly one symEF1 partition $A_1,\dots,A_n$. Suppose that
+\begin{enumerate}
+\item[(i)] $v_i(A_k)\ge1$ for all $i$ and $k$, and $v_i(A_k)>v_i^-(A_1)$ for all $i$ and all $k\ge2$,
+\item[(ii)] for every $l\ge2$ there are an agent $i$ and a $k\notin\{1,l\}$ with $v_i(A_k)=v_i^-(A_l)$.
+\end{enumerate}
+Then the instance with $t\ge0$ small goods added has exactly one symEF1 partition, too: all small goods join the bundle $A_1$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:small} the bundles of a symEF1 partition of the new instance are $A_1\cup X_1,\dots,A_n\cup X_n$ with sets $X_k$
+of small goods. Suppose that $X_1$ does not contain all small goods. Let $s_j$ be the first one that is not in $X_1$, let
+$s_j\in X_l$, and choose $i$ and $k$ as in (ii). All goods in $X_k$ have a larger index than $j$, so $w(X_k)<w(X_l)$. By (i) the best
+good in $A_l\cup X_l$ for agent $i$ is in $A_l$. Hence
+\[
+  v_i^-(A_l\cup X_l)=v_i^-(A_l)+w(X_l)>v_i(A_k)+w(X_k)=v_i(A_k\cup X_k),
+\]
+a contradiction. Conversely, let all small goods join $A_1$. This is symEF1, because the value of $A_1$ grows, and
+$v_i^-(A_1\cup X_1)=v_i^-(A_1)+w(X_1)<v_i^-(A_1)+1\le v_i(A_k)$ for $k\ge2$ by (i).
+\end{proof}
+
+\begin{proposition}\label{prop:four}
+Let $n\ge4$. Take the $2n-1$ goods $g=\{1,\dots,n\}$, $p_j=\{1,j\}$ for $2\le j\le n$, $q_2=\{2,\dots,n\}$, and
+$q_j=\{1,\dots,n\}\setminus\{j\}$ for $3\le j\le n$. This instance has exactly one symEF1 partition, $A_1=\{g\}$ and
+$A_j=\{p_j,q_j\}$ for $2\le j\le n$, and it satisfies the conditions of Lemma~\ref{lem:place}.
+\end{proposition}
+
+\begin{proof}
+Agent $1$ wants all goods except $q_2$, which are $2n-2\ge n$ goods. Agent $2$ wants $g$, $p_2$ and all $q_j$, which are $n+1$ goods.
+Agent $j\ge3$ wants $g$, $p_j$ and all $q_k$ with $k\ne j$, which are $n$ goods. So by Lemma~\ref{lem:want} the union of the goods in
+every bundle of a symEF1 partition is $\{1,\dots,n\}$. All goods except $g$ are proper subsets of $\{1,\dots,n\}$, so each of the $n-1$
+bundles without $g$ contains at least two of these $2n-2$ goods. Hence it contains exactly two, and $g$ is alone. The union of $p_j$ and
+$p_k$ has at most three elements, and $n\ge4$. So each of these $n-1$ bundles contains exactly one of the $n-1$ goods $p_j$ and one good
+$q_k$. The latter must contain all agents except possibly $1$ and $j$. For $j=2$ this leaves only $q_2$. For $j\ge3$ it leaves $q_2$ and
+$q_j$, but $q_2$ is already used.
+
+Conversely, in the partition $A_1,\dots,A_n$ agent $1$ wants both goods of $A_3,\dots,A_n$ and one good of $A_1$ and of $A_2$. Agent $2$
+wants both goods of $A_2$ and one good of every other bundle. All other agents want exactly one good of every bundle. So
+$v_i(A_k)\ge1\ge v_i^-(A_l)$ for all $i,k,l$. Condition (i) holds because $v_i^-(A_1)=0$. Condition (ii) holds because
+$v_1(A_2)=1=v_1^-(A_l)$ for $l\ge3$ and $v_2(A_3)=1=v_2^-(A_2)$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lc@{\qquad}cc@{\qquad}ccc@{}}
+\toprule
+ & $g$ & $b_1$ & $b_2$ & $c_1$ & $c_2$ & $c_3$\\
+\midrule
+agent 1 & 4 & 4 & 4 & 1 & 1 & 2\\
+agent 2 & 4 & 0 & 4 & 3 & 2 & 2\\
+agent 3 & 4 & 4 & 0 & 3 & 2 & 2\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{An instance with three agents to which small goods can be added.}
+\label{tab:three}
+\end{table}
+
+\begin{proposition}\label{prop:three}
+The instance in Table~\ref{tab:three} has exactly one symEF1 partition, $A_1=\{g\}$, $A_2=\{b_1,b_2\}$, $A_3=\{c_1,c_2,c_3\}$, and it
+satisfies the conditions of Lemma~\ref{lem:place}.
+\end{proposition}
+
+\begin{proof}
+Let a symEF1 partition consist of $\{g\}\cup X$, $U$ and $U'$ with $g\notin X$. Since $g$ is a best good for every agent,
+\begin{equation}\label{eq:X}
+  v_i(U)\ge v_i(X)\quad\text{and}\quad v_i(U')\ge v_i(X)\qquad\text{for }i=1,2,3.
+\end{equation}
+
+Suppose first that $b_1$ and $b_2$ are in the same bundle. If they are in $X$, then $v_1(X)\ge8$, but $v_1(U\cup U')\le4$. This
+contradicts \eqref{eq:X}. So they are in $U$, say, and $v_1(U')\ge v_1^-(U)\ge4$. As $U'$ contains only goods $c_j$, it contains all
+three of them, and we get the partition in the proposition.
+
+Suppose next that one good $b_j$ is in $X$ and the other one, $b$, is not. Then $v_1(X)\ge4$, so $U$ and $U'$ are worth at least $4$ to
+agent $1$. Since $b$, $c_1$, $c_2$, $c_3$ are worth $8$ together, $U$ and $U'$ are $\{b\}$ and $\{c_1,c_2,c_3\}$, and $X=\{b_j\}$. But one of the
+agents $2$ and $3$ values $b$ at $0$ and $b_j$ at $4$. This contradicts \eqref{eq:X}.
+
+Suppose finally that $U=\{b_1\}\cup Y$ and $U'=\{b_2\}\cup Y'$ with $X\cup Y\cup Y'=\{c_1,c_2,c_3\}$. For sets of goods $c_j$ the valuations
+$v_2$ and $v_3$ are the same, say $v$. For agent $2$ we have $v_2(U)=v(Y)$ and $v_2^-(U')=v(Y')$, so $v(Y)\ge v(Y')$. In the same way agent
+$3$ gives $v(Y')\ge v(Y)$. By \eqref{eq:X} we have $v(Y)=v(Y')\ge v(X)$. The three numbers have the sum $7$, so they are $3,3,1$. But no set of
+goods $c_j$ has the value $1$.
+
+The values of $A_1,A_2,A_3$ are $4,8,4$ for agent $1$ and $4,4,7$ for agents $2$ and $3$. Without the best good they are $0,4,2$ and
+$0,0,4$. So the partition is symEF1 and satisfies (i). Condition (ii) holds because $v_1(A_3)=4=v_1^-(A_2)$ and $v_2(A_2)=4=v_2^-(A_3)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:one}(b)]
+For $n=2$, $m=3$ and for $n\ge3$, $m\le2n$ use Proposition~\ref{prop:zeroone} with $r=m-n$. For $n=3$, $m\ge7$ add $m-6$ small goods to
+Table~\ref{tab:three}, and for $n\ge4$, $m>2n$ add $m-2n+1$ small goods to the instance in Proposition~\ref{prop:four}. By
+Lemma~\ref{lem:place} there is exactly one symEF1 partition. In all cases the goods are distinct.
+\end{proof}
+
+\begin{remark}\label{rem:zeros}
+Zeros and ties are not essential. Let an instance have exactly one symEF1 partition, with nonempty bundles $A_1,\dots,A_n$. For a small
+$\varepsilon>0$ and for every $k$ add $\varepsilon/|A_k|$ to the values of all goods in $A_k$ for all agents. Then $v_i(A_k)$ grows by
+$\varepsilon$, and $v_i^-(A_l)$ grows by $\varepsilon-\varepsilon/|A_l|$. So all inequalities \eqref{eq:def} for this partition become strict. Every other partition
+violates one of them, and still does if $\varepsilon$ is small enough. Therefore all instances in a neighborhood of the new one have exactly
+one symEF1 partition. In particular, for all $m>n\ge3$ this happens with positive probability if the values are independent and uniform on
+$[0,1]$.
+\end{remark}
+
+\begin{remark}\label{rem:family}
+For $m=n+1$ there is a simple family with positive values. Let the values of every agent be positive and pairwise different. Let $x$ be the
+least valuable good for agent $1$, and let all other agents have the same least valuable good $y\ne x$. Then $\{x,y\}$ and $n-1$ single goods
+form the only symEF1 partition. Indeed, if a bundle were empty, then all others would contain at most one good. So there are a bundle $\{p,q\}$
+and $n-1$ single goods $s$, and \eqref{eq:def} says that $v_i(s)\ge\min(v_i(p),v_i(q))$ for all $i$ and $s$. This holds if and only if the least
+valuable good of every agent is $p$ or $q$. For $n=2$ this is \cite[Example 16]{JK}.
+\end{remark}
+
+\begin{remark}\label{rem:none}
+Let $n\ge3$, and let agent $i$ want all of $n+1$ goods except the $i$th one. This instance has no symEF1 partition \cite[Example 6]{JK}.
+By Lemma~\ref{lem:small} the same is true if small goods are added. So for all $m>n\ge3$ there are also instances without a symEF1
+partition.
+\end{remark}
+
+\section{Two agents}\label{sec:two}
+
+Let the number of goods be even, $2h$. For an agent with valuation $v$ we list the goods as $x_1,\dots,x_{2h}$ with $v(x_1)\ge\dots\ge
+v(x_{2h})$ and call $P_k=\{x_{2k-1},x_{2k}\}$, $1\le k\le h$, the \emph{pairs} of this agent. A partition $\{A,B\}$ \emph{splits} a pair if
+one of its goods is in $A$ and the other one in $B$. It is \emph{fair} for the agent if $v(A)\ge v^-(B)$ and $v(B)\ge v^-(A)$. Part (a) of
+the following lemma is the case of two agents of \cite[Corollary 10]{JK}.
+
+\begin{lemma}\label{lem:pairs}
+Let $\{A,B\}$ be a partition of the $2h$ goods.
+\begin{enumerate}
+\item[(a)] If all pairs of the agent are split, then the partition is fair for the agent.
+\item[(b)] Let $P_1\subseteq A$ and $P_i\subseteq B$ with $i\ge2$, let all other pairs be split, and put
+\[
+  \Delta=\sum_{k\ne1,i}\bigl(v(A\cap P_k)-v(B\cap P_k)\bigr).
+\]
+If the partition is not fair for the agent, then $v(x_2)+\Delta>v(P_i)$.
+\item[(c)] Let $P_i\subseteq B$ with $i\ge2$, let all other pairs be split, and define $\Delta$ in the same way. If
+$v(x_2)+\Delta\ge v(P_i)$, then the partition is fair for the agent.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We use the following remark. (*) If for every $k\le h$ the set $P_1\cup\dots\cup P_k$ contains at most $k$ goods of $U$ and at least $k$
+goods of $W$, then $v^-(U)\le v(W)$. To see this, order the goods of $U$ and of $W$ as in the list $x_1,x_2,\dots$. For $1\le k<|U|$ the
+$k$th good of $W$ is in $P_1\cup\dots\cup P_k$, and the $(k+1)$st good of $U$ is not. So the latter is worth at most as much as the former.
+Now sum over $k$.
+
+In (a) we can apply (*) to $U=B$, $W=A$ and to $U=A$, $W=B$. In (b) we can apply it to $U=B$, $W=A$, so $v(A)\ge v^-(B)$. If the
+partition is not fair, then
+\[
+  v(P_i)+\sum_{k\ne1,i}v(B\cap P_k)=v(B)<v^-(A)=v(x_2)+\sum_{k\ne1,i}v(A\cap P_k).
+\]
+In (c) we can apply (*) to $U=A$, $W=B$, so $v(B)\ge v^-(A)$. If we take the good of $P_1$ out of $B$ instead of the best one, we see that
+$v^-(B)\le v(P_i)+\sum_{k\ne1,i}v(B\cap P_k)$. The good of $P_1$ in $A$ is worth at least $v(x_2)$. Hence
+$v(A)-v^-(B)\ge v(x_2)+\Delta-v(P_i)\ge0$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.95]
+  \foreach \k in {0,...,7} \coordinate (u\k) at ({112.5-45*\k}:1.4);
+  \draw[very thick] (u0)--(u1) (u2)--(u3) (u4)--(u5) (u6)--(u7);
+  \draw[dashed] (u1)--(u2) (u3)--(u4) (u5)--(u6) (u7)--(u0);
+  \foreach \k in {0,2,4,5,7} \node[circle,draw,fill=black,inner sep=0pt,minimum size=6pt] at (u\k) {};
+  \foreach \k in {1,3,6} \node[circle,draw,fill=white,inner sep=0pt,minimum size=6pt] at (u\k) {};
+  \node at (90:1.6) {$P_1$};
+  \node at (-90:1.62) {$P_i$};
+  \node at (137:1.66) {$Q_j$};
+  \node at (-43:1.66) {$Q_1$};
+  \node at (112.5:1.74) {$a$};
+  \node at (-67.5:1.74) {$c$};
+\end{tikzpicture}
+\caption{The partition $\{A,B\}$ in the proof of Theorem~\ref{thm:one}(a), for eight goods. Thick edges are the pairs of agent 1, dashed edges
+the pairs of agent 2. Black goods are in $B$, white goods in $A$.}
+\label{fig:cycle}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:one}(a)]
+Let $m\ge4$. If $m$ is odd, add a good $o$ that is worth $0$ to both agents, and let it be the last one in both lists. A partition is symEF1
+if and only if it is symEF1 without $o$. Now the number of goods is $2h$ with $h\ge2$, and $h\ge3$ if $m$ is odd. Let $P_1,\dots,P_h$ be the
+pairs of agent $1$ and $Q_1,\dots,Q_h$ the pairs of agent $2$. Let $G$ be the graph with the goods as vertices and these $2h$ pairs as edges.
+Every good is in one pair of each agent. So $G$ consists of disjoint cycles in which pairs of agent $1$ and of agent $2$ alternate. (Two
+goods that form a pair of both agents are a cycle of length $2$.) All cycles have even length, so there is a partition $\{A^*,B^*\}$ that
+splits all pairs. It is symEF1 by Lemma~\ref{lem:pairs}(a). This is the proof of existence in \cite{JK}. We need a second symEF1 partition,
+and if $m$ is odd, it has to differ from $\{A^*,B^*\}$ by more than the place of $o$.
+
+If $G$ has more than one cycle, choose a cycle that does not contain $o$, and exchange $A^*$ and $B^*$ on it. The new partition splits all pairs
+as well. It is different from $\{A^*,B^*\}$, also without $o$, because there are goods other than $o$ on this cycle and outside of it.
+
+Now let $G$ be a single cycle. Its length is $2h\ge4$, so every edge has two different neighbors. Hence there are $i,j\ge2$ such that $P_i$ is a
+neighbor of $Q_1$ and $Q_j$ is a neighbor of $P_1$. If $m$ is odd, we choose them such that $i=j=h$ does not hold. This is possible: if $P_1$ and
+$Q_1$ are not neighbors, there are two choices for $i$ and two for $j$. If they are neighbors, then $Q_j,P_1,Q_1,P_i$ are consecutive edges of a
+cycle of length at least $6$, so $Q_j$ and $P_i$ are disjoint, whereas $o\in P_h\cap Q_h$.
+
+If we remove the edges $P_i$ and $Q_j$, the cycle falls apart into two paths. Exchange $A^*$ and $B^*$ on one of them. The new partition splits all
+pairs except $P_i$ and $Q_j$. Since it splits the other $h-1$ pairs of agent $1$, the bundle that contains $P_i$ has $h+1$ goods. The same is
+true for the bundle that contains $Q_j$, so these are the same bundle. We call it $B$, and the other one $A$, see Figure~\ref{fig:cycle}.
+
+Let $a$ be the common good of $Q_j$ and $P_1$, and let $c$ be the common good of $P_i$ and $Q_1$. Both are in $B$. We move $a$ from $B$ to $A$ and
+call the result $\{A_1,B_1\}$. If we move $c$ instead, we get $\{A_2,B_2\}$. The partition $\{A_1,B_1\}$ splits all pairs of agent $2$, so it is
+fair for agent $2$. Moreover $P_1\subseteq A_1$ and $P_i\subseteq B_1$, and the other pairs of agent $1$ are split as before. If $\{A_1,B_1\}$ is
+fair for agent $1$ as well, it is symEF1. If not, then $\{A,B\}$ is fair for agent $1$ by Lemma~\ref{lem:pairs}(b) and (c), since $\Delta$ is the
+same for both partitions. With the roles of the agents exchanged we see that $\{A_2,B_2\}$ is symEF1 or $\{A,B\}$ is fair for agent $2$. So one
+of the three partitions $\{A,B\}$, $\{A_1,B_1\}$, $\{A_2,B_2\}$ is symEF1.
+
+None of them splits all pairs, so they are different from $\{A^*,B^*\}$. Let $m$ be odd. If one of them arose from $\{A^*,B^*\}$ by moving only
+$o$, then the pairs that it does not split would be $P_h$ and $Q_h$. But $\{A_1,B_1\}$ does not split two pairs of agent $1$, $\{A_2,B_2\}$ does not
+split two pairs of agent $2$, and for $\{A,B\}$ we have excluded $i=j=h$.
+\end{proof}
+
+\section{Random instances}\label{sec:random}
+
+The first step is a standard rounding argument from discrepancy theory.
+
+\begin{lemma}\label{lem:round}
+Every finite family of vectors in $[0,1]^n$ can be divided into $n$ classes such that in every coordinate the sums of any two classes
+differ by at most $2n^2$.
+\end{lemma}
+
+\begin{proof}
+Let $u_1,\dots,u_N$ be the vectors and $S$ their sum. Consider all real numbers $x_{jk}\ge0$, $1\le j\le N$, $1\le k\le n$, with
+$\sum_kx_{jk}=1$ for all $j$ and $\sum_jx_{jk}u_j=\frac1nS$ for all $k$. They form a bounded polyhedron, which contains the point with all
+$x_{jk}=\frac1n$. So it has a vertex. At a vertex the number of nonzero $x_{jk}$ is at most the number $N+n^2$ of equations. Every $j$ has at least
+one nonzero $x_{jk}$, so at most $n^2$ indices $j$ have more than one. For every other $j$ there is a $k$ with $x_{jk}=1$, and we put $u_j$ into class $k$. We
+put the at most $n^2$ remaining vectors into arbitrary classes. Then the sum of every class differs from $\sum_jx_{jk}u_j=\frac1nS$ by at most $n^2$
+in every coordinate.
+\end{proof}
+
+\begin{proposition}\label{prop:box}
+Let all values be in $[0,1]$. Let $0<\sigma\le1$ and $0\le\delta<\sigma/2$, and let $K\ge n(2n^2+1)/\sigma$ be an integer. Suppose that at least $n$ goods
+are worth at least $\sigma+2nK\delta$ to every agent, and that for every agent $i$ at least $K$ goods are worth between $\sigma-\delta$ and
+$\sigma+\delta$ to agent $i$ and at most $\delta$ to every other agent. Then there is a symEF1 partition.
+\end{proposition}
+
+\begin{proof}
+Choose $n$ goods of the first kind, and choose $K$ goods of the second kind for every agent $i$. No good is chosen twice, because
+$\delta<\sigma-\delta$. Put one of the $n$ goods into each bundle, and distribute all goods that are not chosen by Lemma~\ref{lem:round}. For every
+agent the values of two bundles now differ by at most $2n^2+1$.
+
+Now add the $nK$ goods of the second kind. For the moment we count those that belong to agent $i$ as worth exactly $\sigma$ to agent $i$ and $0$ to
+all others. Add the $K$ goods that belong to agent $i$ one after the other, always to a bundle that has the least value for agent $i$ at that time.
+If the largest and the least value for agent $i$ differ by at most $\sigma$, then this remains so. As long as they differ by more, the largest value
+does not change, and the sum of the differences to it, which is at most $n(2n^2+1)$ in the beginning, drops by $\sigma$ in every step. So after at
+most $K$ steps the largest and the least value differ by at most $\sigma$.
+
+Each of the $nK$ goods was counted with an error of at most $\delta$. So the true values of two bundles differ by at most $\sigma+2nK\delta$ for every
+agent, and every bundle contains a good that is worth at least as much. This gives \eqref{eq:def}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:random}]
+If a random variable $N$ is binomial with $m$ trials and a success probability of at least $p>0$, then for every fixed $K$ the probability of $N<K$ is
+at most $Ce^{-cm}$, with constants $C,c>0$ that depend only on $K$ and $p$. So we only have to find $\sigma$, $\delta$ and $K$ such that a given good is of
+the first kind in Proposition~\ref{prop:box} with probability at least $p>0$, and for every agent $i$ of the second kind with probability at least $p$.
+
+Let the values be uniform on $\{0,1,\dots,M\}$. We divide them by $M$, which does not matter for \eqref{eq:def}. With $\sigma=1/M$, $\delta=0$ and
+$K=nM(2n^2+1)$ we can take $p=(M+1)^{-n}$. This proves the bound with constants that depend on $n$ and $M$, and with it Conjecture~B.
+
+To get constants that do not depend on $M$, let $\sigma=\frac14$, $K=4n(2n^2+1)$ and $\delta=1/(8nK)$. Then $\sigma+2nK\delta=\frac12$. For values that are
+uniform on $[0,1]$ we can take $p=\delta^n$. Let the values be uniform on $\{0,1,\dots,M\}$ with $M\ge2/\delta$, and divide them by $M$ again. An interval of
+length at least $\delta$ in $[0,1]$ contains at least $\delta M-1\ge\delta M/2$ multiples of $1/M$. So a value lies in it with probability at least
+$\delta M/(2M+2)\ge\delta/4$, and we can take $p=(\delta/4)^n$. For the finitely many $M<2/\delta$ we use the first case.
+\end{proof}
+
+\section{Programs and open questions}\label{sec:end}
+
+Two Python programs accompany this paper as ancillary files. They need no other packages, share no code, use exact arithmetic, and run for less
+than a minute each. The program \file{verify.py} goes through all partitions that can satisfy \eqref{eq:def}. It confirms both tables and the
+instances for Theorem~\ref{thm:one}(b) with three to six agents and at most $13$ goods. It also follows the proof of Theorem~\ref{thm:one}(a) in
+$26341$ instances with $4$ to $25$ goods and the proof of Proposition~\ref{prop:box} in small cases, and tests the resulting partitions with the
+definition. The program \file{second\_check.py} confirms Theorem~\ref{thm:one}(b) in another way for three to five agents and at most $11$ goods, up
+to $10$ goods also after a change as in Remark~\ref{rem:zeros}. It finds at least two symEF1 partitions in $7634$ instances with two agents and $4$ to
+$9$ goods, and it tests Lemmas~\ref{lem:pairs} and~\ref{lem:round} and Proposition~\ref{prop:box} with random numbers. No computation is used in the
+proofs.
+
+Three questions remain open. (1) How many symEF1 partitions do two agents have at least? For distinct goods with values in $\{0,1,2,3\}$ the least
+numbers are $2,3,5$ for $m=4,5,6$. The number of EF1 allocations for two agents grows exponentially with $m$ \cite{Suk}. Is this also true for symEF1
+partitions? (2) How many goods are needed, as a function of $n$, so that the probability in Theorem~\ref{thm:random} tends to $0$ as $n$ grows?
+(3) Johnston and Kazachkov also conjectured that there is always a partition that satisfies \eqref{eq:def} if up to $n-1$ goods, instead of one, may be
+taken out of $A_l$ \cite[Conjecture 24]{JK}. For $n=2$ this is their existence theorem. For all sufficiently large $n$ it follows from a theorem of
+Manurangsi and Suksompong, by which $O(\sqrt n)$ goods are enough \cite[Theorem 1.3]{MS}. This order is the right one \cite{MM}. For small $n\ge3$ the
+question is open.
+
+\subsection*{Acknowledgments}
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes
+full responsibility for the contents.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{Budish}
+E. Budish, The combinatorial assignment problem: approximate competitive equilibrium from equal incomes, \emph{J. Polit.
+Econ.} \textbf{119} (2011), 1061-1103. \href{https://doi.org/10.1086/664613}{doi:10.1086/664613}.
+
+\bibitem{Costello}
+K. P. Costello, Balancing Gaussian vectors, \emph{Israel J. Math.} \textbf{172} (2009), 145-156.
+\href{https://doi.org/10.1007/s11856-009-0068-z}{doi:10.1007/s11856-009-0068-z}.
+
+\bibitem{JK}
+C. Johnston and A. M. Kazachkov, Symmetrically fair allocations of indivisible goods, preprint, 2024.
+\href{https://arxiv.org/abs/2406.13824}{arXiv:2406.13824}.
+
+\bibitem{LMMS}
+R. J. Lipton, E. Markakis, E. Mossel, and A. Saberi, On approximately fair allocations of indivisible goods, in: \emph{Proc. 5th
+ACM Conference on Electronic Commerce (EC 2004)}, 125-131. \href{https://doi.org/10.1145/988772.988792}{doi:10.1145/988772.988792}.
+
+\bibitem{MM}
+P. Manurangsi and R. Meka, Tight lower bound for multicolor discrepancy, \emph{TheoretiCS} \textbf{5} (2026).
+\href{https://arxiv.org/abs/2504.18489}{arXiv:2504.18489}.
+
+\bibitem{MS}
+P. Manurangsi and W. Suksompong, Almost envy-freeness for groups: improved bounds via discrepancy theory, \emph{Theoret. Comput.
+Sci.} \textbf{930} (2022), 179-195. \href{https://arxiv.org/abs/2105.01609}{arXiv:2105.01609}.
+
+\bibitem{Suk}
+W. Suksompong, On the number of almost envy-free allocations, \emph{Discrete Appl. Math.} \textbf{284} (2020), 606-610.
+\href{https://arxiv.org/abs/2006.00178}{arXiv:2006.00178}.
+
+\bibitem{TMR}
+P. Turner, R. Meka, and P. Rigollet, Balancing Gaussian vectors in high dimension, preprint, 2019.
+\href{https://arxiv.org/abs/1910.13972}{arXiv:1910.13972}.
+
+\end{thebibliography}
+
+\end{document}
