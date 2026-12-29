@@ -6,6 +6,8 @@ Pack a number of goods into boxes, one box for each person, before anybody knows
 this fair to everybody? C. Johnston and A. M. Kazachkov [1] studied a precise version of this question in 2024 and
 stated three conjectures. The paper in this repository, [paper.tex](paper.tex), settles the first two of them.
 
+The paper is on Hexagon: [hexagon:2612.10741](https://hexagonmath.org/2612.10741).
+
 ## The rule
 
 Every person gives every good a number, its value for this person. The value of a box is the sum of the values of its
