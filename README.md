@@ -72,7 +72,7 @@ instances.json.
     python3 second_check.py
 
 This takes about ten seconds. It shares no code with the first program and fills the boxes one after the other instead of
-placing the goods one after the other. Both programs run on GitHub after every change.
+placing the goods one after the other.
 
 The programs only cover small cases. That the statements hold for all numbers of people and goods rests on the proofs, which
 do not use them.
