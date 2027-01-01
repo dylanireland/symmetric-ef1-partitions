@@ -46,6 +46,10 @@ f, so a has to be with d. In the same way b has to be with e, and c with f.
    Yes. The probability that there is none decreases exponentially fast, for random whole numbers from 0 to M and
    for random numbers between 0 and 1.
 
+3. How many symEF1 packings do two people have at least? (Asked in the first version of the paper, answered in January 2027)
+
+   For m goods, at least 2^(m-2) / (m(m-1)), so the number grows exponentially with m. The exact order of the least number is open.
+
 The third conjecture is still open for small numbers of people. It says that n - 1 goods are always enough if more than one
 good may be taken out of a box.
 
@@ -59,6 +63,9 @@ good may be taken out of a box.
   single cycle, one can change this packing along a part of the cycle, and one of three such changes is again symEF1.
 - For many random goods, first divide most of them with a bounded error, and then repair the error with goods that only one
   person cares about.
+- For the number of packings of two people, start with any packing into two boxes. By a theorem of Hobby and Rice one can exchange the
+  two boxes on an interval of goods and then move at most two goods so that the result is symEF1. Only about 2m^2 packings lead to
+  the same result.
 
 ## Check it
 

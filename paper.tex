@@ -40,7 +40,9 @@ conjecture is true for two agents and $m\ge4$ and false in all other cases: for 
 with exactly one symEF1 partition. One example has three agents and six goods, and every agent wants three of them. The
 proof for two agents works with the graph that Johnston and Kazachkov used to show that a symEF1 partition exists in this
 case. We prove the second conjecture. If all values are independent and uniform on $\{0,1,\dots,M\}$ or on $[0,1]$, then
-the probability that there is no symEF1 partition is at most $Ce^{-cm}$, where $C,c>0$ depend only on $n$.
+the probability that there is no symEF1 partition is at most $Ce^{-cm}$, where $C,c>0$ depend only on $n$. We also show that
+every instance with two agents and $m\ge2$ goods has at least $2^{m-2}/(m(m-1))$ symEF1 partitions, so their number grows
+exponentially with $m$.
 \end{abstract}
 
 \maketitle
@@ -154,6 +156,23 @@ probability that there is no symEF1 partition is at most $Ce^{-cm}$.
 
 So Conjecture~B is true. This is not surprising: for two bundles and random vectors with a continuous distribution in a fixed
 dimension much more is known about the best possible balance, see \cite{Costello,TMR}.
+
+\begin{theorem}\label{thm:count}
+Every instance with two agents and $m\ge2$ goods has at least
+\[
+  \frac{2^{m-2}}{m(m-1)}
+\]
+symEF1 partitions.
+\end{theorem}
+
+So at least the share $1/(2m(m-1))$ of all $2^{m-1}$ partitions into two bundles is symEF1. The goods do not have to be distinct, and
+values $0$ are allowed. The proof is in Section~\ref{sec:count}. It does not use the existence of a symEF1 partition for two agents, so
+it is also a new proof of this fact. Theorem~\ref{thm:count} was added in January 2027 and answers a question in the first
+version of this paper. Two earlier results are close to it. By \cite[Theorem 15]{JK} two agents have at least $2^{c-1}$ symEF1
+partitions of distinct goods if the graph used in \cite{JK} has $c$ components, but this graph can be connected for every $m$. For
+unit vectors $u_1,\dots,u_m$ in $\mathbb R^d$ Beck \cite{Beck} proved that at least the share $c_dm^{-d/2}$ of the sums
+$\pm u_1\pm\dots\pm u_m$ has length at most $\sqrt d$, see \cite[Theorem 1.2]{HJNS}. For $d=2$ this has the same form, but in
+\eqref{eq:def} the vectors $(v_1(g),v_2(g))$ have different lengths, and the allowed difference depends on the bundles.
 
 We often use that $v_i^-(A)\le v_i(A)-v_i(g)$ for every $g\in A$, and that $v_i^-(A)\le v_i^-(B)$ if $A\subseteq B$.
 
@@ -471,6 +490,99 @@ length at least $\delta$ in $[0,1]$ contains at least $\delta M-1\ge\delta M/2$ 
 $\delta M/(2M+2)\ge\delta/4$, and we can take $p=(\delta/4)^n$. For the finitely many $M<2/\delta$ we use the first case.
 \end{proof}
 
+\section{The number of partitions for two agents}\label{sec:count}
+
+In this section we prove Theorem~\ref{thm:count}. We change an arbitrary partition into a symEF1 partition in such a way that at most
+$2m(m-1)$ partitions lead to the same result. The change is an exchange of the two bundles on an interval of goods. It comes from the
+theorem of Hobby and Rice \cite{HR}, see also \cite{Pinkus}, in the following case. \emph{Let $f_1$ and $f_2$ be integrable real
+functions on an interval. Then the interval can be cut at no more than two points into pieces such that, with signs that alternate
+from each piece to the next, the signed sum of the integrals of $f_i$ over the pieces is $0$ for $i=1$ and for $i=2$.} The goods at the
+two ends of the interval need the following lemma.
+
+\begin{lemma}\label{lem:twogoods}
+Let two goods have the values $x_i\ge0$ and $y_i\ge0$ for agent $i$, $i=1,2$, and let $\alpha,\beta\in[-1,1]$. Then there are signs
+$s,t\in\{1,-1\}$ such that for $i=1,2$ the number
+\[
+  D_i=(s-\alpha)x_i+(t-\beta)y_i
+\]
+satisfies $D_i\le P_i$ and $-D_i\le Q_i$. Here $P_i$ is the largest value for agent $i$ of a good with the sign $1$, and $Q_i$ is the
+largest value of a good with the sign $-1$, where $s$ is the sign of the first good and $t$ the sign of the second one. If there is no
+such good, then the number is $0$.
+\end{lemma}
+
+\begin{proof}
+Let $a=|\alpha|$ and $b=|\beta|$. If we replace $\alpha,\beta,s,t$ by $-\alpha,-\beta,-s,-t$, then $D_i$ becomes $-D_i$, and $P_i$ and
+$Q_i$ are exchanged. So we may assume that $\alpha=a$.
+
+\emph{Case 1: $\beta=-b$.} Take $s=1$ and $t=-1$. Then $D_i=(1-a)x_i-(1-b)y_i$, so $D_i\le x_i=P_i$ and $-D_i\le y_i=Q_i$.
+
+\emph{Case 2: $\beta=b$ and $a+b\ge1$.} Take $s=t=1$. Then $0\le D_i=(1-a)x_i+(1-b)y_i\le(2-a-b)\max(x_i,y_i)\le P_i$.
+
+\emph{Case 3: $\beta=b$ and $a+b<1$.} There are three choices.
+
+For $s=1$, $t=-1$ we have $D_i=(1-a)x_i-(1+b)y_i\le x_i=P_i$, and $-D_i\le y_i=Q_i$ is the same as
+\begin{equation}\label{eq:choiceX}
+  b\,y_i\le(1-a)x_i .
+\end{equation}
+
+For $s=-1$, $t=1$ we have in the same way $D_i\le P_i$, and $-D_i\le Q_i$ is the same as
+\begin{equation}\label{eq:choiceY}
+  a\,x_i\le(1-b)y_i .
+\end{equation}
+
+For $s=t=1$ we have $D_i\ge0$, and $D_i\le P_i$ is the same as
+\begin{equation}\label{eq:choiceS}
+  (1-a)x_i+(1-b)y_i\le\max(x_i,y_i) .
+\end{equation}
+
+Suppose that \eqref{eq:choiceY} is false for agent $i$. Then $(1-a)x_i+(1-b)y_i<(1-a)x_i+ax_i=x_i$, so \eqref{eq:choiceS} is true. Moreover
+$y_i<\frac{a}{1-b}x_i$, and $ab\le(1-a)(1-b)$ because $a+b\le1$. So $b\,y_i\le\frac{ab}{1-b}x_i\le(1-a)x_i$, and \eqref{eq:choiceX} is true.
+In the same way \eqref{eq:choiceY} and \eqref{eq:choiceS} are true if \eqref{eq:choiceX} is false.
+
+If \eqref{eq:choiceX} is true for both agents, we take $s=1$, $t=-1$. If \eqref{eq:choiceY} is true for both agents, we take $s=-1$, $t=1$.
+Otherwise \eqref{eq:choiceX} is false for one agent and \eqref{eq:choiceY} is false for one agent. These are two different agents, since no
+agent violates both. So \eqref{eq:choiceS} is true for both agents, and we take $s=t=1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:count}]
+We number the goods $1,\dots,m$ and write $w_k=(v_1(k),v_2(k))$. We describe a partition $\{A,B\}$ by a sign vector $e\in\{1,-1\}^m$ with $e_k=1$
+for $k\in A$ and $e_k=-1$ for $k\in B$. The vectors $e$ and $-e$ give the same partition. Let $D(e)=\sum_ke_kw_k$, and let $D_i(e)$ be its
+entry for agent $i$. So $D_i(e)=v_i(A)-v_i(B)$. By \eqref{eq:def} the partition is symEF1 if and only if for $i=1,2$ the number $D_i(e)$ is at most the largest
+value $v_i(k)$ with $e_k=1$, and $-D_i(e)$ is at most the largest value $v_i(k)$ with $e_k=-1$, where the largest value is $0$ if there is no such
+$k$. In this case we call $e$ \emph{good}. Let $N$ be the number of good sign vectors. Then there are $N/2$ symEF1 partitions.
+
+Let $e$ be any sign vector. We apply the theorem of Hobby and Rice to the interval $[0,m]$ and to the functions $f_1,f_2$ with
+$(f_1,f_2)=e_kw_k$ on $(k-1,k)$. It gives numbers $0\le t_1\le t_2\le m$ with the following property: if $\sigma=-1$ on $(t_1,t_2)$ and $\sigma=1$ outside of this
+interval, then $\int_0^m\sigma f_i=0$ for $i=1,2$. (If there is only one cut, then $t_2=m$, and if there is none, then $t_1=t_2=m$.) Let
+$\mu_k=e_k\int_{k-1}^k\sigma$. Then $\mu_k\in[-1,1]$ and
+\begin{equation}\label{eq:balance}
+  \sum_{k=1}^m\mu_kw_k=0 .
+\end{equation}
+
+There are $k_1<k_2$ in $\{1,\dots,m\}$ such that
+\begin{equation}\label{eq:mu}
+  \mu_k=e_k\quad\text{for $k<k_1$ and for $k>k_2$},\qquad\mu_k=-e_k\quad\text{for $k_1<k<k_2$}.
+\end{equation}
+To see this, choose $p\le r$ in $\{1,\dots,m\}$ with $t_1\in[p-1,p]$ and $t_2\in[r-1,r]$. For $k<p$ and for $k>r$ the interval $(k-1,k)$ lies outside of $(t_1,t_2)$, and
+for $p<k<r$ it lies in $(t_1,t_2)$. If $p<r$, we take $k_1=p$ and $k_2=r$. If $p=r$, then $\mu_k=e_k$ for all $k\ne p$, and we take for $k_1$ and $k_2$
+the number $p$ and one of its neighbors $p-1$ and $p+1$.
+
+Now apply Lemma~\ref{lem:twogoods} to the goods $k_1$ and $k_2$ with $\alpha=\mu_{k_1}$ and $\beta=\mu_{k_2}$. It gives signs $s$ and $t$. Let $e'_{k_1}=s$, $e'_{k_2}=t$, and
+$e'_k=\mu_k$ for all other $k$. This is a sign vector by \eqref{eq:mu}, and by \eqref{eq:balance}
+\[
+  D(e')=(s-\mu_{k_1})w_{k_1}+(t-\mu_{k_2})w_{k_2} .
+\]
+So $D_i(e')$ is the number $D_i$ in Lemma~\ref{lem:twogoods}. The largest value $v_i(k)$ with $e'_k=1$ is at least $P_i$, and the largest value $v_i(k)$ with $e'_k=-1$ is at least
+$Q_i$. Hence $e'$ is good.
+
+By \eqref{eq:mu} the vector $e$ is determined by $e'$, $k_1$, $k_2$ and the two signs $e_{k_1}$ and $e_{k_2}$. So $2^m\le4\binom m2N=2m(m-1)N$, and the number of symEF1
+partitions is $N/2\ge2^{m-2}/(m(m-1))$.
+\end{proof}
+
+The bound is not sharp. If all goods have the value $1$ for both agents, then a partition is symEF1 if and only if the numbers of goods in the two
+bundles differ by at most $1$. So the least number of symEF1 partitions for two agents and $m$ goods is at most $\binom m{\lfloor m/2\rfloor}$, which has the
+order $2^m/\sqrt m$.
+
 \section{Programs and open questions}\label{sec:end}
 
 Two Python programs accompany this paper as ancillary files. They need no other packages, share no code, use exact arithmetic, and run for less
@@ -479,12 +591,13 @@ instances for Theorem~\ref{thm:one}(b) with three to six agents and at most $13$
 $26341$ instances with $4$ to $25$ goods and the proof of Proposition~\ref{prop:box} in small cases, and tests the resulting partitions with the
 definition. The program \file{second\_check.py} confirms Theorem~\ref{thm:one}(b) in another way for three to five agents and at most $11$ goods, up
 to $10$ goods also after a change as in Remark~\ref{rem:zeros}. It finds at least two symEF1 partitions in $7634$ instances with two agents and $4$ to
-$9$ goods, and it tests Lemmas~\ref{lem:pairs} and~\ref{lem:round} and Proposition~\ref{prop:box} with random numbers. No computation is used in the
-proofs.
+$9$ goods, and it tests Lemmas~\ref{lem:pairs} and~\ref{lem:round} and Proposition~\ref{prop:box} with random numbers. The two programs do not
+test Theorem~\ref{thm:count}. No computation is used in the proofs.
 
-Three questions remain open. (1) How many symEF1 partitions do two agents have at least? For distinct goods with values in $\{0,1,2,3\}$ the least
-numbers are $2,3,5$ for $m=4,5,6$. The number of EF1 allocations for two agents grows exponentially with $m$ \cite{Suk}. Is this also true for symEF1
-partitions? (2) How many goods are needed, as a function of $n$, so that the probability in Theorem~\ref{thm:random} tends to $0$ as $n$ grows?
+Three questions remain open. (1) How many symEF1 partitions do two agents have at least? By Section~\ref{sec:count} the least number for $m$ goods is at
+least of the order $2^m/m^2$ and at most of the order $2^m/\sqrt m$. What is the right order? For distinct goods with values in $\{0,1,2,3\}$ the
+least numbers are $2,3,5$ for $m=4,5,6$. For the weaker condition EF1, Suksompong \cite{Suk} studied the least number of allocations; for two agents it
+also grows exponentially with $m$. (2) How many goods are needed, as a function of $n$, so that the probability in Theorem~\ref{thm:random} tends to $0$ as $n$ grows?
 (3) Johnston and Kazachkov also conjectured that there is always a partition that satisfies \eqref{eq:def} if up to $n-1$ goods, instead of one, may be
 taken out of $A_l$ \cite[Conjecture 24]{JK}. For $n=2$ this is their existence theorem. For all sufficiently large $n$ it follows from a theorem of
 Manurangsi and Suksompong, by which $O(\sqrt n)$ goods are enough \cite[Theorem 1.3]{MS}. This order is the right one \cite{MM}. For small $n\ge3$ the
@@ -497,6 +610,10 @@ full responsibility for the contents.
 \begin{thebibliography}{99}
 \raggedright
 
+\bibitem{Beck}
+J. Beck, On a geometric problem of Erd\H{o}s, S\'ark\"ozy, and Szemer\'edi concerning vector sums, \emph{European J. Combin.} \textbf{4}
+(1983), 1-10. \href{https://doi.org/10.1016/S0195-6698(83)80002-X}{doi:10.1016/S0195-6698(83)80002-X}.
+
 \bibitem{Budish}
 E. Budish, The combinatorial assignment problem: approximate competitive equilibrium from equal incomes, \emph{J. Polit.
 Econ.} \textbf{119} (2011), 1061-1103. \href{https://doi.org/10.1086/664613}{doi:10.1086/664613}.
@@ -504,6 +621,14 @@ Econ.} \textbf{119} (2011), 1061-1103. \href{https://doi.org/10.1086/664613}{doi
 \bibitem{Costello}
 K. P. Costello, Balancing Gaussian vectors, \emph{Israel J. Math.} \textbf{172} (2009), 145-156.
 \href{https://doi.org/10.1007/s11856-009-0068-z}{doi:10.1007/s11856-009-0068-z}.
+
+\bibitem{HJNS}
+X. He, T. Juskevicius, B. Narayanan, and S. Spiro, The reverse Littlewood-Offord problem of Erd\H{o}s, preprint, 2024.
+\href{https://arxiv.org/abs/2408.11034}{arXiv:2408.11034}.
+
+\bibitem{HR}
+C. R. Hobby and J. R. Rice, A moment problem in $L_1$ approximation, \emph{Proc. Amer. Math. Soc.} \textbf{16} (1965), 665-670.
+\href{https://doi.org/10.1090/S0002-9939-1965-0178292-5}{doi:10.1090/S0002-9939-1965-0178292-5}.
 
 \bibitem{JK}
 C. Johnston and A. M. Kazachkov, Symmetrically fair allocations of indivisible goods, preprint, 2024.
@@ -520,6 +645,10 @@ P. Manurangsi and R. Meka, Tight lower bound for multicolor discrepancy, \emph{T
 \bibitem{MS}
 P. Manurangsi and W. Suksompong, Almost envy-freeness for groups: improved bounds via discrepancy theory, \emph{Theoret. Comput.
 Sci.} \textbf{930} (2022), 179-195. \href{https://arxiv.org/abs/2105.01609}{arXiv:2105.01609}.
+
+\bibitem{Pinkus}
+A. Pinkus, A simple proof of the Hobby-Rice theorem, \emph{Proc. Amer. Math. Soc.} \textbf{60} (1976), 82-84.
+\href{https://doi.org/10.1090/S0002-9939-1976-0425470-0}{doi:10.1090/S0002-9939-1976-0425470-0}.
 
 \bibitem{Suk}
 W. Suksompong, On the number of almost envy-free allocations, \emph{Discrete Appl. Math.} \textbf{284} (2020), 606-610.

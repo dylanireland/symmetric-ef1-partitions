@@ -14,8 +14,9 @@ abstract: >-
   another bundle after its best good is taken out. Johnston and Kazachkov conjectured in 2024 that there are at least
   two such partitions of m > n distinct goods if there is one, and that for fixed n a random instance has one with
   probability tending to 1. This repository has a paper that shows that the first conjecture is true for two agents and
-  at least four goods and false in all other cases, and that the second one is true, and two programs that check the
-  statements on small cases. Not peer reviewed. The programs are under the MIT License. The paper and the text are
+  at least four goods and false in all other cases, and that the second one is true, and two programs that check these
+  statements on small cases. The paper also shows that the number of such partitions for two agents grows exponentially
+  with the number of goods. Not peer reviewed. The programs are under the MIT License. The paper and the text are
   under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
 keywords:
   - fair division
