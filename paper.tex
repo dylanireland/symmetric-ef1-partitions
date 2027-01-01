@@ -33,12 +33,12 @@
 
 \begin{abstract}
 A partition of indivisible goods into $n$ bundles is symEF1 for $n$ agents with additive valuations if no agent, holding
-any of the bundles, envies another bundle after its best good is taken out. Johnston and Kazachkov introduced this notion
+any of the bundles, envies another bundle after its best good is taken out. Johnston and Kazachkov studied this notion under this name
 in 2024. They conjectured that an instance with $m>n$ distinct goods that has a symEF1 partition has at least two of them,
 and that for fixed $n$ a random instance has one with probability tending to $1$ as $m$ grows. We show that the first
 conjecture is true for two agents and $m\ge4$ and false in all other cases: for all $n\ge3$ and $m>n$ there is an instance
 with exactly one symEF1 partition. One example has three agents and six goods, and every agent wants three of them. The
-proof for two agents works with the graph that Johnston and Kazachkov used to show that a symEF1 partition exists in this
+proof for two agents works with the graph that Kyropoulou, Suksompong and Voudouris used in 2019 to show that a symEF1 partition exists in this
 case. We prove the second conjecture. If all values are independent and uniform on $\{0,1,\dots,M\}$ or on $[0,1]$, then
 the probability that there is no symEF1 partition is at most $Ce^{-cm}$, where $C,c>0$ depend only on $n$. We also show that
 every instance with two agents and $m\ge2$ goods has at least $2^{m-2}/(m(m-1))$ symEF1 partitions, so their number grows
@@ -63,8 +63,9 @@ envy-free up to one good) if
   v_i(A_k)\ge v_i^-(A_l)\qquad\text{for all agents $i$ and all $k,l\in\{1,\dots,n\}$.}
 \end{equation}
 So whoever gets whichever bundle, the allocation is envy-free up to one good (EF1) in the usual sense \cite{LMMS,Budish}. The
-notion was introduced by Johnston and Kazachkov \cite{JK}. It is the case of $n$ bundles and $c=1$ of the consensus division
-up to $c$ goods that Manurangsi and Suksompong \cite{MS} defined for any number of bundles.
+name is due to Johnston and Kazachkov \cite{JK}. The notion is the case of $n$ bundles and $c=1$ of the consensus division
+up to $c$ goods that Manurangsi and Suksompong \cite{MS} defined for any number of bundles. For $n=2$ it was studied before by
+Kyropoulou, Suksompong and Voudouris \cite{KSV}, who call such a partition Exact1.
 
 \begin{table}[ht]
 \centering
@@ -130,7 +131,9 @@ symEF1 allocation goes to $1$.
 Allocations are distinct if the partitions are different. Conjecture~B is based on simulations with three to five agents and up
 to fifteen goods, in which all values are independent and uniform on $\{0,1,\dots,M\}$ \cite[Section 6]{JK}.
 
-The following was known. For two agents there is always a symEF1 partition \cite[Corollary 13]{JK}, but for $n\ge3$ agents and
+The following was known. For two agents there is always a symEF1 partition. This was proved by Kyropoulou, Suksompong and
+Voudouris \cite[Lemma 4.1]{KSV} in 2019, and the proof in \cite[Corollary 13]{JK} uses the same graph. Goldberg et al.\ \cite{GHIMS}
+extended it to all monotone valuations. But for $n\ge3$ agents and
 $n+1$ goods there need not be one \cite[Example 6]{JK}. For two agents and four distinct goods there are at least two
 \cite[Proposition 17]{JK}, and for two agents and three goods there can be exactly one \cite[Example 16]{JK}. So the condition
 $m>n$ in Conjecture~A cannot be meant literally for $n=2$. Table~\ref{tab:six} shows that this is not the only exception.
@@ -167,7 +170,7 @@ symEF1 partitions.
 
 So at least the share $1/(2m(m-1))$ of all $2^{m-1}$ partitions into two bundles is symEF1. The goods do not have to be distinct, and
 values $0$ are allowed. The proof is in Section~\ref{sec:count}. It does not use the existence of a symEF1 partition for two agents, so
-it is also a new proof of this fact. Theorem~\ref{thm:count} was added in January 2027 and answers a question in the first
+it is also another proof of this fact. Theorem~\ref{thm:count} was added in January 2027 and answers a question in the first
 version of this paper. Two earlier results are close to it. By \cite[Theorem 15]{JK} two agents have at least $2^{c-1}$ symEF1
 partitions of distinct goods if the graph used in \cite{JK} has $c$ components, but this graph can be connected for every $m$. For
 unit vectors $u_1,\dots,u_m$ in $\mathbb R^d$ Beck \cite{Beck} proved that at least the share $c_dm^{-d/2}$ of the sums
@@ -352,7 +355,7 @@ partition.
 Let the number of goods be even, $2h$. For an agent with valuation $v$ we list the goods as $x_1,\dots,x_{2h}$ with $v(x_1)\ge\dots\ge
 v(x_{2h})$ and call $P_k=\{x_{2k-1},x_{2k}\}$, $1\le k\le h$, the \emph{pairs} of this agent. A partition $\{A,B\}$ \emph{splits} a pair if
 one of its goods is in $A$ and the other one in $B$. It is \emph{fair} for the agent if $v(A)\ge v^-(B)$ and $v(B)\ge v^-(A)$. Part (a) of
-the following lemma is the case of two agents of \cite[Corollary 10]{JK}.
+the following lemma is in the proof of \cite[Lemma 4.1]{KSV}, and it is the case of two agents of \cite[Corollary 10]{JK}.
 
 \begin{lemma}\label{lem:pairs}
 Let $\{A,B\}$ be a partition of the $2h$ goods.
@@ -410,7 +413,7 @@ if and only if it is symEF1 without $o$. Now the number of goods is $2h$ with $h
 pairs of agent $1$ and $Q_1,\dots,Q_h$ the pairs of agent $2$. Let $G$ be the graph with the goods as vertices and these $2h$ pairs as edges.
 Every good is in one pair of each agent. So $G$ consists of disjoint cycles in which pairs of agent $1$ and of agent $2$ alternate. (Two
 goods that form a pair of both agents are a cycle of length $2$.) All cycles have even length, so there is a partition $\{A^*,B^*\}$ that
-splits all pairs. It is symEF1 by Lemma~\ref{lem:pairs}(a). This is the proof of existence in \cite{JK}. We need a second symEF1 partition,
+splits all pairs. It is symEF1 by Lemma~\ref{lem:pairs}(a). This is the proof of existence in \cite{KSV} and \cite{JK}. We need a second symEF1 partition,
 and if $m$ is odd, it has to differ from $\{A^*,B^*\}$ by more than the place of $o$.
 
 If $G$ has more than one cycle, choose a cycle that does not contain $o$, and exchange $A^*$ and $B^*$ on it. The new partition splits all pairs
@@ -599,7 +602,7 @@ least of the order $2^m/m^2$ and at most of the order $2^m/\sqrt m$. What is the
 least numbers are $2,3,5$ for $m=4,5,6$. For the weaker condition EF1, Suksompong \cite{Suk} studied the least number of allocations; for two agents it
 also grows exponentially with $m$. (2) How many goods are needed, as a function of $n$, so that the probability in Theorem~\ref{thm:random} tends to $0$ as $n$ grows?
 (3) Johnston and Kazachkov also conjectured that there is always a partition that satisfies \eqref{eq:def} if up to $n-1$ goods, instead of one, may be
-taken out of $A_l$ \cite[Conjecture 24]{JK}. For $n=2$ this is their existence theorem. For all sufficiently large $n$ it follows from a theorem of
+taken out of $A_l$ \cite[Conjecture 24]{JK}. For $n=2$ this is the existence theorem for two agents. For all sufficiently large $n$ it follows from a theorem of
 Manurangsi and Suksompong, by which $O(\sqrt n)$ goods are enough \cite[Theorem 1.3]{MS}. This order is the right one \cite{MM}. For small $n\ge3$ the
 question is open.
 
@@ -622,6 +625,10 @@ Econ.} \textbf{119} (2011), 1061-1103. \href{https://doi.org/10.1086/664613}{doi
 K. P. Costello, Balancing Gaussian vectors, \emph{Israel J. Math.} \textbf{172} (2009), 145-156.
 \href{https://doi.org/10.1007/s11856-009-0068-z}{doi:10.1007/s11856-009-0068-z}.
 
+\bibitem{GHIMS}
+P. W. Goldberg, A. Hollender, A. Igarashi, P. Manurangsi, and W. Suksompong, Consensus halving for sets of items, \emph{Math. Oper.
+Res.} \textbf{47} (2022), 3357-3379. \href{https://arxiv.org/abs/2007.06754}{arXiv:2007.06754}.
+
 \bibitem{HJNS}
 X. He, T. Juskevicius, B. Narayanan, and S. Spiro, The reverse Littlewood-Offord problem of Erd\H{o}s, preprint, 2024.
 \href{https://arxiv.org/abs/2408.11034}{arXiv:2408.11034}.
@@ -633,6 +640,10 @@ C. R. Hobby and J. R. Rice, A moment problem in $L_1$ approximation, \emph{Proc.
 \bibitem{JK}
 C. Johnston and A. M. Kazachkov, Symmetrically fair allocations of indivisible goods, preprint, 2024.
 \href{https://arxiv.org/abs/2406.13824}{arXiv:2406.13824}.
+
+\bibitem{KSV}
+M. Kyropoulou, W. Suksompong, and A. A. Voudouris, Almost envy-freeness in group resource allocation, \emph{Theoret. Comput. Sci.}
+\textbf{841} (2020), 110-123. \href{https://arxiv.org/abs/1901.08463}{arXiv:1901.08463}.
 
 \bibitem{LMMS}
 R. J. Lipton, E. Markakis, E. Mossel, and A. Saberi, On approximately fair allocations of indivisible goods, in: \emph{Proc. 5th

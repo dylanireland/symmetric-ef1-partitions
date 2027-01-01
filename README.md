@@ -59,7 +59,7 @@ good may be taken out of a box.
   and each person wants exactly one good of every pair. For more goods, tiny goods are added to an example that is made in
   such a way that all tiny goods have to go into the same box.
 - For two people, write the goods of each person in order and join the first with the second, the third with the fourth, and so
-  on. Johnston and Kazachkov used the resulting graph to show that two people always have a symEF1 packing. If the graph is a
+  on. Kyropoulou, Suksompong and Voudouris [3] used the resulting graph to show that two people always have a symEF1 packing. If the graph is a
   single cycle, one can change this packing along a part of the cycle, and one of three such changes is again symEF1.
 - For many random goods, first divide most of them with a bounded error, and then repair the error with goods that only one
   person cares about.
@@ -86,8 +86,10 @@ do not use them.
 
 ## Earlier work
 
-- Johnston and Kazachkov [1] introduced the rule under this name and stated the conjectures. They proved that two people always
-  have a symEF1 packing, that there are at least two of them for four goods, and that three goods can have only one.
+- Johnston and Kazachkov [1] introduced the rule under this name and stated the conjectures. They proved
+  for two people that there are at least two symEF1 packings of four goods, and that three goods can have only one.
+- M. Kyropoulou, W. Suksompong and A. A. Voudouris [3] proved in 2019 that two people always have a symEF1 packing. They call it
+  Exact1. Johnston and Kazachkov give a proof with the same graph.
 - P. Manurangsi and W. Suksompong [2] studied the same rule for any numbers of people, boxes and goods to take out. Their results
   imply the third conjecture for large numbers of people.
 - For two boxes, much more is known about how evenly random goods can be divided. See the paper for references.
@@ -98,6 +100,8 @@ How the work was made is stated in the Acknowledgments of the paper.
    preprint, 2024.
 2. P. Manurangsi and W. Suksompong, [Almost envy-freeness for groups: improved bounds via discrepancy
    theory](https://arxiv.org/abs/2105.01609), *Theoretical Computer Science* 930 (2022), 179-195.
+3. M. Kyropoulou, W. Suksompong and A. A. Voudouris, [Almost envy-freeness in group resource
+   allocation](https://arxiv.org/abs/1901.08463), *Theoretical Computer Science* 841 (2020), 110-123.
 
 The paper has the full list of references.
 
